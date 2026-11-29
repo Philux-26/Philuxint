@@ -276,7 +276,7 @@ export default function Shop({ initialProducts = [], initialCategories = [] }) {
 
     const getWhatsAppUrl = (p) => {
         const text = `Hello Philux International, I am interested in purchasing the "${p.name}" priced at ${p.price}. Please provide invoice and delivery details.`;
-        return `https://wa.me/2348062899450?text=${encodeURIComponent(text)}`;
+        return `https://wa.me/2347060646045?text=${encodeURIComponent(text)}`;
     };
 
     return (
@@ -696,7 +696,7 @@ export default function Shop({ initialProducts = [], initialCategories = [] }) {
                                         <MessageSquare size={18} /> Order via WhatsApp
                                     </a>
                                     <Link
-                                        href={`/contact?equipment=${encodeURIComponent(selectedProduct.name)}`}
+                                        href={`/contact?equipment=${encodeURIComponent(selectedProduct.name)}#quote`}
                                         className="btn-modal-quote"
                                     >
                                         <PhoneCall size={16} /> Request Quote / Consultation

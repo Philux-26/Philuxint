@@ -7,7 +7,7 @@ export const organizationSchema = {
     "logo": "https://philuxint.com.ng/logo.png",
     "image": "https://philuxint.com.ng/logo.png",
     "description": "Trusted security services company in Nigeria providing CCTV camera installation, vehicle tracking, electric fencing, access control, and 24/7 solar inverter backup systems.",
-    "telephone": "+2349064646062",
+    "telephone": "+2347060646045",
     "email": "engineering@philux.com",
     "address": {
         "@type": "PostalAddress",

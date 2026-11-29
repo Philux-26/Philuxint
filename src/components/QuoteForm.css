@@ -1,5 +1,6 @@
 .quote-section {
     padding: var(--space-2xl) 0;
+    scroll-margin-top: 100px;
 }
 
 .quote-container {

@@ -14,13 +14,13 @@ export const FinalCta = () => {
                 </h2>
 
                 <div className="cta-actions">
-                    <Button variant="primary" icon="right" href="#quote" className="btn-large">
+                    <Button variant="primary" icon="right" href="/contact#quote" className="btn-large">
                         Request a Quote
                     </Button>
 
                     <div className="cta-secondary-actions">
                         <a
-                            href="https://wa.me/2349064646062"
+                            href="https://wa.me/2347060646045"
                             target="_blank"
                             rel="noopener noreferrer"
                             className="cta-link-icon"
@@ -30,7 +30,7 @@ export const FinalCta = () => {
                             <span>WhatsApp Us</span>
                         </a>
                         <a
-                            href="tel:+2349064646062"
+                            href="tel:+2347060646045"
                             className="cta-link-icon"
                             onClick={() => trackContactClick('phone')}
                         >

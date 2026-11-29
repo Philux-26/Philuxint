@@ -42,8 +42,8 @@ if (empty($name) || empty($email) || empty($description)) {
 }
 
 // Target Recipients
-$to = "realtundeonline@gmail.com";
-$cc = "official.ojebisibabatunde@gmail.com";
+$to = "philuxintent@gmail.com";
+$cc = "realtundeonline@gmail.com";
 $subject = "New Quote Request: " . ($service ?: "Security Solution") . " - " . $name;
 
 // HTML Email Body

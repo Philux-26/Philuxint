@@ -57,7 +57,7 @@ export const Footer = () => {
 
                     <div className="footer-cta">
                         <h4 className="footer-col-title label">Ready to start?</h4>
-                        <Button variant="primary" icon="right" href="#quote">Request a Quote</Button>
+                        <Button variant="primary" icon="right" href="/contact#quote">Request a Quote</Button>
                     </div>
                 </div>
 

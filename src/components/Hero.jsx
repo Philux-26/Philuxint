@@ -89,7 +89,7 @@ export const Hero = () => {
                         transition={{ duration: 0.8, delay: 1.2 }}
                         className="hero-actions"
                     >
-                        <Button variant="primary" icon="right" href="#quote">Request a Quote</Button>
+                        <Button variant="primary" icon="right" href="/contact#quote">Request a Quote</Button>
                         <Button variant="secondary" icon="up-right" href="#services" className="hero-btn-secondary">Explore Our Services</Button>
                     </motion.div>
                 </div>
