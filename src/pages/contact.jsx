@@ -1,5 +1,6 @@
 import Link from "next/link";
-import React from 'react';
+import React, { useEffect } from 'react';
+import { useRouter } from 'next/router';
 import { motion } from 'framer-motion';
 import { MapPin, Phone, Mail, Clock, Facebook, Instagram, Linkedin } from 'lucide-react';
 import { SEO } from '../components/SEO';
@@ -8,6 +9,20 @@ import { QuoteForm } from '../components/QuoteForm';
 import { LocationsMarquee } from '../components/LocationsMarquee';
 
 export default function Contact() {
+    const router = useRouter();
+
+    useEffect(() => {
+        if (typeof window !== 'undefined' && (window.location.hash === '#quote' || router.asPath.includes('#quote'))) {
+            const scrollTimer = setTimeout(() => {
+                const quoteEl = document.getElementById('quote');
+                if (quoteEl) {
+                    quoteEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            }, 100);
+            return () => clearTimeout(scrollTimer);
+        }
+    }, [router.asPath]);
+
     return (
         <React.Fragment>
             <SEO
@@ -83,8 +98,8 @@ export default function Contact() {
                         <motion.div className="intel-glass-card" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.2 }}>
                             <div className="icon-wrapper"><Phone size={28} /></div>
                             <h4>Phone & WhatsApp</h4>
-                            <p>(+234) 906-464-6062</p>
-                            <a href="https://wa.me/2349064646062" target="_blank" rel="noopener noreferrer" className="whatsapp-link mt-3 text-red font-bold flex items-center gap-2 hover:underline">
+                            <p>(+234) 706-064-6045</p>
+                            <a href="https://wa.me/2347060646045" target="_blank" rel="noopener noreferrer" className="whatsapp-link mt-3 text-red font-bold flex items-center gap-2 hover:underline">
                                 Message on WhatsApp
                             </a>
                         </motion.div>

@@ -25,7 +25,8 @@ export const QuoteForm = () => {
 
     const prevStep = () => setStep(prev => prev - 1);
 
-    const TARGET_EMAIL = 'realtundeonline@gmail.com';
+    const TARGET_EMAIL = 'philuxintent@gmail.com';
+    const CC_EMAIL = 'realtundeonline@gmail.com';
     const FORMSUBMIT_URL = `https://formsubmit.co/ajax/${TARGET_EMAIL}`;
     const LOCAL_API_URL = '/api/send-email.php';
 
@@ -43,9 +44,45 @@ export const QuoteForm = () => {
             projectType: formData.projectType,
             description: formData.description,
             contactMethod: formData.contactMethod,
+            _cc: CC_EMAIL,
             _subject: `New Philux Quote: ${formData.service || 'Security'} from ${formData.name}`,
             _template: 'table',
             _captcha: 'false',
+        };
+
+        const submitViaFormSubmit = async (primaryEmail, ccEmail) => {
+            const res = await fetch(`https://formsubmit.co/ajax/${primaryEmail}`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify({
+                    ...payload,
+                    _cc: ccEmail
+                })
+            });
+            const data = await res.json().catch(() => null);
+            return data;
+        };
+
+        const handleFormSubmitDelivery = async () => {
+            try {
+                // Primary delivery: philuxintent@gmail.com (CC: realtundeonline@gmail.com)
+                const result = await submitViaFormSubmit(TARGET_EMAIL, CC_EMAIL);
+                // If primary email is still pending FormSubmit activation, failover to active CC account with CC to primary
+                if (result && result.success === 'false') {
+                    console.warn('FormSubmit primary activation pending, delivering via fallback:', result.message);
+                    await submitViaFormSubmit(CC_EMAIL, TARGET_EMAIL);
+                }
+            } catch (err) {
+                console.warn('FormSubmit primary delivery error, attempting fallback:', err);
+                try {
+                    await submitViaFormSubmit(CC_EMAIL, TARGET_EMAIL);
+                } catch (fbErr) {
+                    console.error('All FormSubmit attempts failed:', fbErr);
+                }
+            }
         };
 
         const isLocal = typeof window !== 'undefined' && 
@@ -53,21 +90,9 @@ export const QuoteForm = () => {
 
         if (isLocal) {
             // In local development, Next.js static dev server cannot execute PHP (returns 405).
-            // Directly submit to FormSubmit targeting realtundeonline@gmail.com
-            try {
-                await fetch(FORMSUBMIT_URL, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'Accept': 'application/json'
-                    },
-                    body: JSON.stringify(payload)
-                });
-            } catch (err) {
-                console.warn('Local dev submission note:', err);
-            }
+            await handleFormSubmitDelivery();
         } else {
-            // In production, execute the cPanel PHP script sending directly via PHP mail() to realtundeonline@gmail.com
+            // In production, execute the cPanel PHP script sending directly via PHP mail()
             try {
                 const res = await fetch(LOCAL_API_URL, {
                     method: 'POST',
@@ -79,30 +104,12 @@ export const QuoteForm = () => {
                 });
 
                 if (!res.ok) {
-                    // Fallback to FormSubmit if server PHP mail temporarily fails
-                    await fetch(FORMSUBMIT_URL, {
-                        method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/json',
-                            'Accept': 'application/json'
-                        },
-                        body: JSON.stringify(payload)
-                    });
+                    // Fallback to FormSubmit if server PHP script returns an error
+                    await handleFormSubmitDelivery();
                 }
             } catch (err) {
-                console.warn('Production endpoint fallback to FormSubmit:', err);
-                try {
-                    await fetch(FORMSUBMIT_URL, {
-                        method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/json',
-                            'Accept': 'application/json'
-                        },
-                        body: JSON.stringify(payload)
-                    });
-                } catch (fbErr) {
-                    console.error('Submission error:', fbErr);
-                }
+                console.warn('Production endpoint unreachable, falling back to FormSubmit:', err);
+                await handleFormSubmitDelivery();
             }
         }
 
@@ -258,14 +265,11 @@ export const QuoteForm = () => {
                                     className="quote-form-success"
                                 >
                                     <div className="success-icon">✓</div>
-                                    <h3 className="form-step-title" style={{ textAlign: 'center', marginBottom: '0.75rem' }}>Request Received</h3>
-                                    <p style={{ textAlign: 'center', color: 'var(--color-neutral-700)', maxWidth: '440px', lineHeight: 1.6, marginBottom: '1.5rem' }}>
-                                        Thank you for choosing Philux Security. Your request details have been dispatched to <strong>realtundeonline@gmail.com</strong>. Our security engineering team will review and contact you shortly.
-                                    </p>
+                                    <h3 className="form-step-title" style={{ textAlign: 'center', marginBottom: '1.5rem' }}>Request Received</h3>
 
                                     <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', width: '100%', maxWidth: '340px', alignItems: 'center' }}>
                                         <a
-                                            href={`https://wa.me/2349064646062?text=${encodeURIComponent(`Hello Philux Security, I submitted a quote request for ${formData.service || 'Security Solutions'}.\n\nName: ${formData.name}\nProject: ${formData.projectType || 'Standard'}\nLocation: ${formData.location || 'Lagos'}\nPhone: ${formData.phone}`)}`}
+                                            href={`https://wa.me/2347060646045?text=${encodeURIComponent(`Hello Philux Security, I submitted a quote request for ${formData.service || 'Security Solutions'}.\n\nName: ${formData.name}\nProject: ${formData.projectType || 'Standard'}\nLocation: ${formData.location || 'Lagos'}\nPhone: ${formData.phone}`)}`}
                                             target="_blank"
                                             rel="noopener noreferrer"
                                             style={{

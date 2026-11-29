@@ -22,6 +22,18 @@ export const Header = () => {
 
     const closeMobileMenu = () => setIsMobileMenuOpen(false);
 
+    const handleQuoteClick = (e) => {
+        closeMobileMenu();
+        if (router.pathname === '/contact' && typeof document !== 'undefined') {
+            const quoteEl = document.getElementById('quote');
+            if (quoteEl) {
+                e.preventDefault();
+                quoteEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                window.history.replaceState(null, '', '/contact#quote');
+            }
+        }
+    };
+
     const checkActive = (path) => {
         if (path === '/') {
             return router.pathname === '/' ? 'active' : '';
@@ -65,7 +77,7 @@ export const Header = () => {
                 </nav>
 
                 <div className="header-actions desktop-only">
-                    <Link href="/contact" style={{ textDecoration: 'none' }}>
+                    <Link href="/contact#quote" onClick={handleQuoteClick} style={{ textDecoration: 'none' }}>
                         <Button variant="primary" icon="right">
                             Request a Quote
                         </Button>
@@ -100,7 +112,7 @@ export const Header = () => {
                                 <li><Link href="/blog" className={checkActive('/blog')} onClick={closeMobileMenu}>Blog</Link></li>
                                 <li><Link href="/contact" className={checkActive('/contact')} onClick={closeMobileMenu}>Contact</Link></li>
                                 <li className="mobile-nav-cta">
-                                    <Link href="/contact" onClick={closeMobileMenu} style={{ textDecoration: 'none', display: 'block', width: '100%' }}>
+                                    <Link href="/contact#quote" onClick={handleQuoteClick} style={{ textDecoration: 'none', display: 'block', width: '100%' }}>
                                         <Button variant="primary" style={{ width: '100%', justifyContent: 'center' }}>Request a Quote</Button>
                                     </Link>
                                 </li>
