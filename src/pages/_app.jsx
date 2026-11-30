@@ -33,6 +33,34 @@ import './Shop.css';
 
 export default function MyApp({ Component, pageProps }) {
     const router = useRouter();
+    const [isLiveSite, setIsLiveSite] = React.useState(false);
+
+    useEffect(() => {
+        if (typeof window !== 'undefined') {
+            const host = window.location.hostname;
+            const isLocal = host === 'localhost' || host === '127.0.0.1' || host.endsWith('.local');
+            if (process.env.NODE_ENV === 'production' && !isLocal) {
+                setIsLiveSite(true);
+            }
+        }
+    }, []);
+
+    // Prevent Chrome extensions or blocked analytics from triggering dev error overlays
+    useEffect(() => {
+        const handleUnhandledRejection = (event) => {
+            const msg = event?.reason?.message || '';
+            const stack = event?.reason?.stack || '';
+            if (
+                msg.includes('Failed to fetch') ||
+                stack.includes('chrome-extension://') ||
+                stack.includes('googletagmanager.com')
+            ) {
+                event.preventDefault();
+            }
+        };
+        window.addEventListener('unhandledrejection', handleUnhandledRejection);
+        return () => window.removeEventListener('unhandledrejection', handleUnhandledRejection);
+    }, []);
 
     useEffect(() => {
         const lenis = new Lenis({
@@ -65,8 +93,8 @@ export default function MyApp({ Component, pageProps }) {
 
     return (
         <HelmetProvider>
-            {/* Google Analytics 4 (Only active when NEXT_PUBLIC_GA_MEASUREMENT_ID is configured) */}
-            {GA_TRACKING_ID && (
+            {/* Google Analytics 4 (Only active in production on live domain) */}
+            {isLiveSite && GA_TRACKING_ID && (
                 <>
                     <Script
                         strategy="afterInteractive"
@@ -89,8 +117,8 @@ export default function MyApp({ Component, pageProps }) {
                 </>
             )}
 
-            {/* Meta Pixel (Only active when NEXT_PUBLIC_META_PIXEL_ID is configured) */}
-            {META_PIXEL_ID && (
+            {/* Meta Pixel (Only active in production on live domain) */}
+            {isLiveSite && META_PIXEL_ID && (
                 <>
                     <Script
                         id="meta-pixel-init"
