@@ -7,10 +7,20 @@ export const GA_TRACKING_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || '';
 export const META_PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID || '';
 
 /**
+ * Only enable tracking in production environment outside localhost
+ */
+export const shouldTrack = () => {
+    if (typeof window === 'undefined') return false;
+    const host = window.location.hostname;
+    const isLocal = host === 'localhost' || host === '127.0.0.1' || host.endsWith('.local');
+    return process.env.NODE_ENV === 'production' && !isLocal;
+};
+
+/**
  * Log page view on route transitions
  */
 export const trackPageView = (url) => {
-    if (typeof window === 'undefined') return;
+    if (!shouldTrack()) return;
 
     // GA4 Page View
     if (window.gtag && GA_TRACKING_ID) {
@@ -29,7 +39,7 @@ export const trackPageView = (url) => {
  * High-value Lead Conversion Event (Form submissions)
  */
 export const trackLeadConversion = ({ service, projectType, location, contactMethod }) => {
-    if (typeof window === 'undefined') return;
+    if (!shouldTrack()) return;
 
     // GA4 standard generate_lead event
     if (window.gtag) {
@@ -58,7 +68,7 @@ export const trackLeadConversion = ({ service, projectType, location, contactMet
  * High-intent Direct Contact Click (WhatsApp, Phone Call)
  */
 export const trackContactClick = (channel = 'whatsapp') => {
-    if (typeof window === 'undefined') return;
+    if (!shouldTrack()) return;
 
     if (window.gtag) {
         window.gtag('event', 'contact', {
