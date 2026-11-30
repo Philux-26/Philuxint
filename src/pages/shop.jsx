@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Filter, Loader, Eye, X, MessageSquare, ShieldCheck, Layers, ChevronLeft, ChevronRight, PhoneCall, Flame, Timer, Clock } from 'lucide-react';
-import Link from 'next/link';
+import { Filter, Loader, Eye, X, MessageSquare, ShieldCheck, Layers, ChevronLeft, ChevronRight, Flame, Timer, Clock } from 'lucide-react';
 import { SEO } from '../components/SEO';
 import { createShopSchema } from '../utils/seoSchemas';
 import { FinalCta } from '../components/FinalCta';
@@ -462,7 +461,7 @@ export default function Shop({ initialProducts = [], initialCategories = [] }) {
                                                                     className="btn-card-whatsapp"
                                                                     title="Order directly on WhatsApp"
                                                                 >
-                                                                    <MessageSquare size={14} /> Order
+                                                                    <MessageSquare size={14} /> Order via WhatsApp
                                                                 </a>
                                                             </div>
                                                         </div>
@@ -533,6 +532,7 @@ export default function Shop({ initialProducts = [], initialCategories = [] }) {
                 {selectedProduct && (
                     <motion.div
                         className="product-modal-backdrop"
+                        data-lenis-prevent="true"
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
@@ -540,6 +540,7 @@ export default function Shop({ initialProducts = [], initialCategories = [] }) {
                     >
                         <motion.div
                             className="product-modal-dialog"
+                            data-lenis-prevent="true"
                             initial={{ scale: 0.92, opacity: 0, y: 20 }}
                             animate={{ scale: 1, opacity: 1, y: 0 }}
                             exit={{ scale: 0.92, opacity: 0, y: 20 }}
@@ -557,7 +558,7 @@ export default function Shop({ initialProducts = [], initialCategories = [] }) {
                             </button>
 
                             {/* Column 1: Multi-Image Gallery Switcher */}
-                            <div className="product-modal-gallery-col">
+                            <div className="product-modal-gallery-col" data-lenis-prevent="true">
                                 <div className="product-modal-main-img-box">
                                     <img
                                         src={
@@ -592,7 +593,7 @@ export default function Shop({ initialProducts = [], initialCategories = [] }) {
                             </div>
 
                             {/* Column 2: Product Info, Specifications & Actions */}
-                            <div className="product-modal-details-col">
+                            <div className="product-modal-details-col" data-lenis-prevent="true">
                                 <div className="product-modal-header-meta">
                                     <span className="label text-red" style={{ fontSize: '0.8rem', letterSpacing: '0.5px' }}>
                                         {selectedProduct.category}
@@ -695,12 +696,6 @@ export default function Shop({ initialProducts = [], initialCategories = [] }) {
                                     >
                                         <MessageSquare size={18} /> Order via WhatsApp
                                     </a>
-                                    <Link
-                                        href={`/contact?equipment=${encodeURIComponent(selectedProduct.name)}#quote`}
-                                        className="btn-modal-quote"
-                                    >
-                                        <PhoneCall size={16} /> Request Quote / Consultation
-                                    </Link>
                                 </div>
                             </div>
                         </motion.div>

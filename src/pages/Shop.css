@@ -371,6 +371,8 @@
     justify-content: center;
     padding: 24px;
     overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
 }
 
 .product-modal-dialog {
@@ -384,6 +386,8 @@
     display: grid;
     grid-template-columns: 1fr 1.15fr;
     max-height: 90vh;
+    max-height: 90dvh;
+    overscroll-behavior: contain;
 }
 
 .product-modal-close {
@@ -490,6 +494,26 @@
     display: flex;
     flex-direction: column;
     overflow-y: auto;
+    max-height: 90vh;
+    max-height: 90dvh;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: #c8102e #f1f5f9;
+}
+
+.product-modal-details-col::-webkit-scrollbar {
+    width: 6px;
+}
+
+.product-modal-details-col::-webkit-scrollbar-track {
+    background: #f1f5f9;
+    border-radius: 4px;
+}
+
+.product-modal-details-col::-webkit-scrollbar-thumb {
+    background: #c8102e;
+    border-radius: 4px;
 }
 
 .product-modal-header-meta {
@@ -705,9 +729,9 @@
 
 /* Tab Contents */
 .product-modal-tab-content {
-    flex: 1;
-    overflow-y: auto;
-    padding-right: 6px;
+    flex: 1 1 auto;
+    overflow: visible;
+    padding-right: 0;
 }
 
 .product-description-prose {
@@ -767,6 +791,11 @@
     margin-top: 24px;
     padding-top: 20px;
     border-top: 1px solid rgba(0, 0, 0, 0.06);
+    position: sticky;
+    bottom: -36px;
+    background: #ffffff;
+    padding-bottom: 12px;
+    z-index: 10;
 }
 
 .btn-modal-whatsapp {
@@ -969,6 +998,11 @@
         width: 100%;
     }
 
+    .product-modal-actions {
+        position: static;
+        padding-bottom: 0;
+    }
+
     .specs-table td {
         padding: 10px 8px;
         font-size: 0.88rem;
@@ -1045,9 +1079,11 @@
     }
 
     .product-modal-actions {
+        position: static;
         flex-direction: column;
         gap: 10px;
         margin-top: 24px;
+        padding-bottom: 0;
     }
 
     .btn-modal-whatsapp,
