@@ -134,20 +134,34 @@ export default function Shop({ initialProducts = [], initialCategories = [] }) {
     const [activeTab, setActiveTab] = useState('specs'); // 'specs' | 'overview'
 
     useEffect(() => {
-        setIsLoading(true);
+        let isMounted = true;
+        if (initialProducts.length === 0) {
+            setIsLoading(true);
+        }
+
         Promise.all([
             getProducts(30),
             getProductCategories()
         ])
             .then(([prodRes, catRes]) => {
-                setProducts(prodRes.products || []);
-                setCategories(catRes || []);
+                if (!isMounted) return;
+                if (prodRes?.products && prodRes.products.length > 0) {
+                    setProducts(prodRes.products);
+                }
+                if (catRes && catRes.length > 0) {
+                    setCategories(catRes);
+                }
                 setIsLoading(false);
             })
             .catch((e) => {
+                if (!isMounted) return;
                 console.error("WooGraphQL Failure: ", e);
                 setIsLoading(false);
             });
+
+        return () => {
+            isMounted = false;
+        };
     }, []);
 
     // Revert product to regular price when sale schedule expires

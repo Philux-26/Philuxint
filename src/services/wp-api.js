@@ -10,12 +10,15 @@ const MOCK_CATEGORIES = [];
 const MOCK_POSTS = [];
 
 // --- GRAPHQL FETCH HANDLER ---
-async function fetchGraphQL(query, variables = {}) {
-    if (!WP_API_URL) return null;
-    try {
-        const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), 8000); // 8s timeout
+// Server-side build cache & sequential queue to avoid overwhelming shared cPanel PHP workers
+const ssrCache = new Map();
+let ssrQueue = Promise.resolve();
 
+async function executeGraphQLFetch(query, variables = {}, timeoutMs = 15000) {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(new Error('WPGraphQL request timed out')), timeoutMs);
+
+    try {
         const res = await fetch(WP_API_URL, {
             method: 'POST',
             headers: {
@@ -25,8 +28,6 @@ async function fetchGraphQL(query, variables = {}) {
             body: JSON.stringify({ query, variables }),
             signal: controller.signal
         });
-
-        clearTimeout(timeoutId);
 
         if (!res.ok) {
             console.warn(`[WPGraphQL] HTTP status ${res.status} from ${WP_API_URL}`);
@@ -40,10 +41,50 @@ async function fetchGraphQL(query, variables = {}) {
         }
 
         return json.data;
-    } catch (err) {
-        console.warn("[WPGraphQL] Fetch failed, falling back to local data:", err.message);
-        return null;
+    } finally {
+        clearTimeout(timeoutId);
     }
+}
+
+async function fetchGraphQL(query, variables = {}) {
+    if (!WP_API_URL) return null;
+
+    const isServer = typeof window === 'undefined';
+    if (!isServer) {
+        try {
+            return await executeGraphQLFetch(query, variables, 15000);
+        } catch (err) {
+            console.warn("[WPGraphQL] Fetch failed:", err?.message || err);
+            return null;
+        }
+    }
+
+    const cacheKey = JSON.stringify({ query, variables });
+    if (ssrCache.has(cacheKey)) {
+        return ssrCache.get(cacheKey);
+    }
+
+    // Queue server-side requests sequentially with 1 retry so cPanel doesn't drop connections
+    const task = ssrQueue.then(async () => {
+        if (ssrCache.has(cacheKey)) {
+            return ssrCache.get(cacheKey);
+        }
+        for (let attempt = 1; attempt <= 2; attempt++) {
+            try {
+                const data = await executeGraphQLFetch(query, variables, 25000);
+                if (data) {
+                    ssrCache.set(cacheKey, data);
+                    return data;
+                }
+            } catch (err) {
+                console.warn(`[WPGraphQL] Build fetch attempt ${attempt} failed:`, err?.message || err);
+            }
+        }
+        return null;
+    });
+
+    ssrQueue = task.catch(() => {});
+    return task;
 }
 
 // Helper to decode HTML entities like &#8217;, &amp;, etc.
