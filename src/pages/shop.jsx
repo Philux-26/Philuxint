@@ -1,9 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Filter, Loader, Eye, X, MessageSquare, ShieldCheck, Layers, ChevronLeft, ChevronRight, Flame, Timer, Clock } from 'lucide-react';
+import { Filter, Loader, Eye, X, MessageSquare, ShieldCheck, Layers, ChevronLeft, ChevronRight, Flame, Timer, Clock, ShoppingBag, Search } from 'lucide-react';
 import { SEO } from '../components/SEO';
 import { createShopSchema } from '../utils/seoSchemas';
 import { FinalCta } from '../components/FinalCta';
+import { PwaInstallBanner } from '../components/PwaAppShell';
+import { useCart } from '../context/CartContext';
 import { getProducts, getProductCategories } from '../services/wp-api';
 
 // ==========================================
@@ -120,10 +122,12 @@ function ModalCountdown({ targetDate, onExpire }) {
 
 const PRODUCTS_PER_PAGE = 9;
 
-export default function Shop({ initialProducts = [], initialCategories = [] }) {
+export default function Shop({ initialProducts = [], initialCategories = [], isStandalonePwa = false }) {
+    const { addToCart, cartCount, openCart } = useCart();
     const [products, setProducts] = useState(initialProducts);
     const [categories, setCategories] = useState(initialCategories);
     const [activeCategory, setActiveCategory] = useState('All Equipment');
+    const [searchQuery, setSearchQuery] = useState('');
     const [sortBy, setSortBy] = useState('latest');
     const [currentPage, setCurrentPage] = useState(1);
     const [isLoading, setIsLoading] = useState(initialProducts.length === 0);
@@ -234,6 +238,14 @@ export default function Shop({ initialProducts = [], initialCategories = [] }) {
         ? products
         : products.filter(p => p.category?.toLowerCase() === activeCategory.toLowerCase());
 
+    if (searchQuery.trim()) {
+        const q = searchQuery.trim().toLowerCase();
+        filteredProducts = filteredProducts.filter(p =>
+            p.name?.toLowerCase().includes(q) ||
+            p.category?.toLowerCase().includes(q)
+        );
+    }
+
     if (sortBy === 'price-low') {
         filteredProducts = [...filteredProducts].sort((a, b) => {
             const priceA = parseInt(String(a.price).replace(/[^0-9]/g, ''), 10) || 0;
@@ -301,8 +313,8 @@ export default function Shop({ initialProducts = [], initialCategories = [] }) {
                 schema={createShopSchema(products)}
             />
 
-            {/* Hero Section */}
-            <section className="about-hero bg-graphite text-white">
+            {/* Hero Section (Auto-hidden in standalone PWA mode) */}
+            <section className="about-hero shop-hero bg-graphite text-white">
                 <div className="about-hero-bg"></div>
                 <div className="container about-hero-container">
                     <motion.div
@@ -321,8 +333,36 @@ export default function Shop({ initialProducts = [], initialCategories = [] }) {
                 </div>
             </section>
 
-            <section id="shop-main-section" className="shop-main bg-off-white text-graphite" style={{ padding: '80px 0' }}>
+            <section id="shop-main-section" className="shop-main shop-section bg-off-white text-graphite" style={{ padding: '80px 0' }}>
                 <div className="container">
+                    {/* Live Equipment Search Bar */}
+                    <div className="shop-search-bar">
+                        <Search size={18} className="shop-search-icon" />
+                        <input
+                            type="search"
+                            value={searchQuery}
+                            onChange={(e) => {
+                                setSearchQuery(e.target.value);
+                                setCurrentPage(1);
+                            }}
+                            placeholder="Search CCTV cameras, trackers, solar inverters..."
+                            className="shop-search-input"
+                            aria-label="Search equipment"
+                        />
+                        {searchQuery && (
+                            <button
+                                type="button"
+                                className="shop-search-clear"
+                                onClick={() => {
+                                    setSearchQuery('');
+                                    setCurrentPage(1);
+                                }}
+                                aria-label="Clear search"
+                            >
+                                <X size={16} />
+                            </button>
+                        )}
+                    </div>
 
                     {/* Filter & Sort Bar */}
                     <div className="shop-horizontal-filter">
@@ -429,10 +469,10 @@ export default function Shop({ initialProducts = [], initialCategories = [] }) {
                                                             {product.name}
                                                         </h3>
 
-                                                        {/* Key Specifications Chips */}
+                                                        {/* Key Specifications Chips (Capped at 3 on card for clean mobile scanning) */}
                                                         {product.specifications && product.specifications.length > 0 && (
                                                             <div className="product-specs-snippet">
-                                                                {product.specifications.map((spec, i) => (
+                                                                {product.specifications.slice(0, 3).map((spec, i) => (
                                                                     <span key={i} className="spec-chip">
                                                                         {spec.label ? (
                                                                             <><strong>{spec.label}:</strong> {spec.value}</>
@@ -441,32 +481,52 @@ export default function Shop({ initialProducts = [], initialCategories = [] }) {
                                                                         )}
                                                                     </span>
                                                                 ))}
+                                                                {product.specifications.length > 3 && (
+                                                                    <button
+                                                                        type="button"
+                                                                        className="spec-chip spec-chip-more"
+                                                                        onClick={() => openProductModal(product)}
+                                                                    >
+                                                                        +{product.specifications.length - 3} more specs
+                                                                    </button>
+                                                                )}
                                                             </div>
                                                         )}
 
-                                                        {/* Price & Action Buttons */}
+                                                        {/* Price Row & Balanced 2-Button Action Row */}
                                                         <div className="product-card-footer">
-                                                            <div className="product-price-container">
-                                                                {product.onSale && product.regularPrice ? (
-                                                                    <div className="product-discount-price-box">
-                                                                        <span className="product-sale-price">{product.price}</span>
-                                                                        <span className="product-regular-price">{product.regularPrice}</span>
-                                                                        {product.discountPercent && (
-                                                                            <span className="product-discount-badge">{product.discountPercent} OFF</span>
-                                                                        )}
-                                                                    </div>
-                                                                ) : (
-                                                                    <div className="product-grand-price">{product.price}</div>
-                                                                )}
-                                                            </div>
+                                                            <div className="product-price-row">
+                                                                <div className="product-price-container">
+                                                                    {product.onSale && product.regularPrice ? (
+                                                                        <div className="product-discount-price-box">
+                                                                            <span className="product-sale-price">{product.price}</span>
+                                                                            <span className="product-regular-price">{product.regularPrice}</span>
+                                                                            {product.discountPercent && (
+                                                                                <span className="product-discount-badge">{product.discountPercent} OFF</span>
+                                                                            )}
+                                                                        </div>
+                                                                    ) : (
+                                                                        <div className="product-grand-price">{product.price}</div>
+                                                                    )}
+                                                                </div>
 
-                                                            <div style={{ display: 'flex', gap: '8px' }}>
                                                                 <button
                                                                     type="button"
-                                                                    className="btn-card-specs"
+                                                                    className="btn-card-specs-link"
                                                                     onClick={() => openProductModal(product)}
                                                                 >
-                                                                    Specs <ChevronRight size={14} />
+                                                                    View Specs <ChevronRight size={14} />
+                                                                </button>
+                                                            </div>
+
+                                                            <div className="product-card-actions-group">
+                                                                <button
+                                                                    type="button"
+                                                                    className="btn-card-cart"
+                                                                    onClick={() => addToCart(product, 1)}
+                                                                    title="Add to Cart"
+                                                                >
+                                                                    <ShoppingBag size={15} /> Add to Cart
                                                                 </button>
                                                                 <a
                                                                     href={getWhatsAppUrl(product)}
@@ -475,7 +535,7 @@ export default function Shop({ initialProducts = [], initialCategories = [] }) {
                                                                     className="btn-card-whatsapp"
                                                                     title="Order directly on WhatsApp"
                                                                 >
-                                                                    <MessageSquare size={14} /> Order via WhatsApp
+                                                                    <MessageSquare size={15} /> Order Now
                                                                 </a>
                                                             </div>
                                                         </div>
@@ -702,6 +762,13 @@ export default function Shop({ initialProducts = [], initialCategories = [] }) {
 
                                 {/* Action Buttons */}
                                 <div className="product-modal-actions">
+                                    <button
+                                        type="button"
+                                        className="btn-modal-cart"
+                                        onClick={() => addToCart(selectedProduct, 1)}
+                                    >
+                                        <ShoppingBag size={18} /> Add to Cart
+                                    </button>
                                     <a
                                         href={getWhatsAppUrl(selectedProduct)}
                                         target="_blank"
@@ -716,6 +783,23 @@ export default function Shop({ initialProducts = [], initialCategories = [] }) {
                     </motion.div>
                 )}
             </AnimatePresence>
+
+            {/* Floating PWA Install Bottom Popup (Browser Mode) */}
+            <PwaInstallBanner isStandalone={isStandalonePwa} />
+
+            {/* Floating Cart Button (Browser Mode) */}
+            {cartCount > 0 && (
+                <button
+                    type="button"
+                    className="shop-floating-cart-btn"
+                    onClick={openCart}
+                    aria-label="Open Cart"
+                >
+                    <ShoppingBag size={18} />
+                    <span>View Cart</span>
+                    <span className="shop-floating-cart-badge">{cartCount}</span>
+                </button>
+            )}
 
             <FinalCta />
         </React.Fragment>

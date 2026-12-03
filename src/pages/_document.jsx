@@ -12,10 +12,16 @@ export default function Document() {
                     rel="stylesheet"
                 />
 
-                {/* Favicons & App Icons */}
-                <link rel="icon" href="/logo.png" type="image/png" />
-                <link rel="apple-touch-icon" href="/logo.png" />
+                {/* Favicons, PWA Manifest & App Icons */}
+                <link rel="manifest" href="/manifest.json" />
+                <link rel="icon" href="/icons/icon-192.png" type="image/png" />
+                <link rel="apple-touch-icon" href="/icons/icon-192.png" />
                 <meta name="theme-color" content="#0a0a0b" />
+                <meta name="application-name" content="Philux Shop" />
+                <meta name="apple-mobile-web-app-capable" content="yes" />
+                <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+                <meta name="apple-mobile-web-app-title" content="Philux Shop" />
+                <meta name="mobile-web-app-capable" content="yes" />
             </Head>
             <body>
                 <Main />

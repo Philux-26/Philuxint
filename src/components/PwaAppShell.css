@@ -1,0 +1,395 @@
+/* ====================================================
+   PWA INSTALL FLOATING BOTTOM POPUP
+   ==================================================== */
+.pwa-install-banner.pwa-install-floating {
+    position: fixed;
+    left: 16px;
+    bottom: 18px;
+    z-index: 840;
+    width: calc(100% - 32px);
+    max-width: 410px;
+    background: rgba(15, 17, 21, 0.96);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 16px;
+    padding: 12px 14px;
+    color: #ffffff;
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.36);
+    animation: pwaSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes pwaSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.pwa-install-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: nowrap;
+}
+
+.pwa-install-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.pwa-install-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    min-width: 0;
+}
+
+.pwa-install-copy strong {
+    font-family: var(--font-heading);
+    font-size: 0.9rem;
+    font-weight: 800;
+    color: #ffffff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.pwa-install-copy span {
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.72);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.pwa-install-icon-box {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #0a0a0b;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    flex-shrink: 0;
+}
+
+.pwa-install-icon-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.pwa-install-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.pwa-install-copy strong {
+    font-family: var(--font-heading);
+    font-size: 0.96rem;
+    font-weight: 800;
+    color: #ffffff;
+}
+
+.pwa-install-copy span {
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.72);
+}
+
+.pwa-install-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.pwa-install-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: var(--color-red);
+    color: #ffffff;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 0.84rem;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.pwa-install-cta:hover {
+    background: #a90c26;
+    transform: translateY(-1px);
+}
+
+.pwa-install-dismiss {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    border: none;
+    background: rgba(255, 255, 255, 0.08);
+    color: rgba(255, 255, 255, 0.75);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.pwa-install-dismiss:hover {
+    background: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+}
+
+.pwa-ios-guide {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 0.84rem;
+    color: rgba(255, 255, 255, 0.88);
+}
+
+.pwa-ios-step {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* ====================================================
+   STANDALONE APP SHELL (Mobile App Mode)
+   ==================================================== */
+.pwa-app-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 900;
+    background: #0a0a0b;
+    color: #ffffff;
+    padding: 12px 16px;
+    padding-top: max(12px, env(safe-area-inset-top));
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+}
+
+.pwa-topbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: #ffffff;
+}
+
+.pwa-topbar-logo {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    object-fit: contain;
+    background: #16181d;
+    padding: 3px;
+}
+
+.pwa-topbar-title-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.pwa-topbar-title {
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    font-weight: 800;
+    line-height: 1.1;
+}
+
+.pwa-topbar-sub {
+    font-size: 0.7rem;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.pwa-topbar-cart-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: var(--color-red);
+    color: #ffffff;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 0.84rem;
+    cursor: pointer;
+}
+
+.pwa-cart-pill {
+    background: #ffffff;
+    color: var(--color-red);
+    min-width: 20px;
+    height: 20px;
+    padding: 0 5px;
+    border-radius: 50px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Bottom Navigation Bar */
+.pwa-bottom-nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 900;
+    background: #ffffff;
+    border-top: 1px solid rgba(0, 0, 0, 0.08);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    padding: 8px 6px;
+    padding-bottom: max(10px, env(safe-area-inset-bottom));
+    box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.08);
+}
+
+.pwa-nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    background: none;
+    border: none;
+    color: var(--color-neutral-500);
+    text-decoration: none;
+    font-size: 0.72rem;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 4px 0;
+    transition: color 0.2s ease;
+}
+
+.pwa-nav-item.active,
+.pwa-nav-item:hover {
+    color: var(--color-red);
+}
+
+.pwa-nav-icon-wrap {
+    position: relative;
+    display: inline-flex;
+}
+
+.pwa-nav-badge {
+    position: absolute;
+    top: -6px;
+    right: -10px;
+    background: var(--color-red);
+    color: #ffffff;
+    min-width: 17px;
+    height: 17px;
+    padding: 0 4px;
+    border-radius: 50px;
+    font-size: 0.65rem;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #ffffff;
+}
+
+/* Standalone Layout Adjustments */
+.pwa-standalone-mode {
+    padding-bottom: 76px;
+    min-height: 100dvh;
+    background: var(--color-off-white);
+}
+
+.pwa-standalone-mode .shop-hero {
+    display: none;
+}
+
+.pwa-standalone-mode .shop-section {
+    padding-top: 20px;
+    padding-bottom: 40px;
+}
+
+.pwa-standalone-mode .final-cta-section {
+    display: none;
+}
+
+/* Floating Cart Button for Browser Mode on /shop */
+.shop-floating-cart-btn {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 850;
+    background: #0a0a0b;
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 50px;
+    padding: 12px 20px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 0.92rem;
+    cursor: pointer;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.shop-floating-cart-btn:hover {
+    background: var(--color-red);
+    transform: translateY(-2px);
+}
+
+.shop-floating-cart-badge {
+    background: var(--color-red);
+    color: #ffffff;
+    min-width: 22px;
+    height: 22px;
+    padding: 0 6px;
+    border-radius: 50px;
+    font-size: 0.76rem;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.shop-floating-cart-btn:hover .shop-floating-cart-badge {
+    background: #ffffff;
+    color: var(--color-red);
+}
+
+.pwa-standalone-mode .shop-floating-cart-btn {
+    display: none;
+}
+
+@media (max-width: 640px) {
+    .pwa-install-banner.pwa-install-floating {
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+        width: auto;
+        max-width: none;
+    }
+
+    .pwa-install-banner.pwa-install-floating.has-cart-fab {
+        bottom: 74px;
+    }
+
+    .shop-floating-cart-btn {
+        right: 14px;
+        bottom: 14px;
+        padding: 11px 16px;
+    }
+}
