@@ -5,8 +5,13 @@ import Lenis from '@studio-freight/lenis';
 import { HelmetProvider } from 'react-helmet-async';
 import { Header } from '../components/Header';
 import { Footer } from '../components/Footer';
+import { CartProvider } from '../context/CartContext';
+import { CartDrawer } from '../components/CartDrawer';
+import { PwaTopBar, PwaBottomNav } from '../components/PwaAppShell';
 import { GA_TRACKING_ID, META_PIXEL_ID, trackPageView } from '../utils/analytics';
 import '../index.css';
+import '../components/CartDrawer.css';
+import '../components/PwaAppShell.css';
 import '../components/DeploymentsCarousel.css';
 import '../components/FeaturedProjects.css';
 import '../components/FinalCta.css';
@@ -34,6 +39,7 @@ import './Shop.css';
 export default function MyApp({ Component, pageProps }) {
     const router = useRouter();
     const [isLiveSite, setIsLiveSite] = React.useState(false);
+    const [isStandalonePwa, setIsStandalonePwa] = React.useState(false);
 
     useEffect(() => {
         if (typeof window !== 'undefined') {
@@ -41,6 +47,20 @@ export default function MyApp({ Component, pageProps }) {
             const isLocal = host === 'localhost' || host === '127.0.0.1' || host.endsWith('.local');
             if (process.env.NODE_ENV === 'production' && !isLocal) {
                 setIsLiveSite(true);
+            }
+
+            // Detect installed PWA standalone mode (or ?source=pwa test mode)
+            const standalone =
+                window.matchMedia('(display-mode: standalone)').matches ||
+                window.navigator.standalone === true ||
+                window.location.search.includes('source=pwa');
+            setIsStandalonePwa(standalone);
+
+            // Register Service Worker for PWA installability and offline resilience
+            if ('serviceWorker' in navigator) {
+                navigator.serviceWorker.register('/sw.js').catch((err) => {
+                    console.warn('Service worker registration note:', err);
+                });
             }
         }
     }, []);
@@ -150,13 +170,16 @@ export default function MyApp({ Component, pageProps }) {
                 </>
             )}
 
-            <div className="philux-app">
-                <Header />
-                <main>
-                    <Component {...pageProps} />
-                </main>
-                <Footer />
-            </div>
+            <CartProvider>
+                <div className={`philux-app ${isStandalonePwa ? 'pwa-standalone-mode' : ''}`}>
+                    {isStandalonePwa ? <PwaTopBar /> : <Header />}
+                    <main>
+                        <Component {...pageProps} isStandalonePwa={isStandalonePwa} />
+                    </main>
+                    {isStandalonePwa ? <PwaBottomNav /> : <Footer />}
+                    <CartDrawer />
+                </div>
+            </CartProvider>
         </HelmetProvider>
     );
 }
