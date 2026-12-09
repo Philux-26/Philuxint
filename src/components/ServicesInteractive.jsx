@@ -9,19 +9,19 @@ const SERVICES = [
         id: '01',
         title: 'VEHICLE TRACKING',
         desc: 'Track your cars and fleet in real time anywhere in Nigeria. Stop car theft with instant mobile alerts and remote engine shut-off.',
-        img: '/images/vehicle_tracking.png'
+        img: '/images/solutions/vehicle-tracking.jpg'
     },
     {
         id: '02',
         title: 'SOLAR & INVERTER',
         desc: 'Say goodbye to power blackouts. Reliable solar and inverter systems to keep your security cameras, lights, and appliances running 24/7.',
-        img: '/images/solar_energy.png'
+        img: '/images/solutions/solar-inverter.jpg'
     },
     {
         id: '03',
         title: 'CCTV SURVEILLANCE',
         desc: 'Crystal-clear HD cameras with night vision and live phone streaming. Monitor your home, shop, or office from anywhere at any time.',
-        img: '/images/cctv_surveillance.png'
+        img: '/images/solutions/cctv-surveillance.jpg'
     },
     {
         id: '04',
