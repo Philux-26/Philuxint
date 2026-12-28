@@ -533,9 +533,9 @@ export default function Shop({ initialProducts = [], initialCategories = [], isS
                                                                     target="_blank"
                                                                     rel="noopener noreferrer"
                                                                     className="btn-card-whatsapp"
-                                                                    title="Order directly on WhatsApp"
+                                                                    title="Ask our sales team about this product"
                                                                 >
-                                                                    <MessageSquare size={15} /> Order Now
+                                                                    <MessageSquare size={15} /> Chat Sales
                                                                 </a>
                                                             </div>
                                                         </div>
@@ -775,7 +775,7 @@ export default function Shop({ initialProducts = [], initialCategories = [], isS
                                         rel="noopener noreferrer"
                                         className="btn-modal-whatsapp"
                                     >
-                                        <MessageSquare size={18} /> Order via WhatsApp
+                                        <MessageSquare size={18} /> Chat with Sales
                                     </a>
                                 </div>
                             </div>
