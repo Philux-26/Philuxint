@@ -180,6 +180,12 @@ export default function MyApp({ Component, pageProps }) {
                     <CartDrawer />
                 </div>
             </CartProvider>
+
+            {/* Paystack Inline Payment SDK */}
+            <Script
+                src="https://js.paystack.co/v1/inline.js"
+                strategy="lazyOnload"
+            />
         </HelmetProvider>
     );
 }
